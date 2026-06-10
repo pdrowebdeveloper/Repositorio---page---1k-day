@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Open Sans", ui-sans-serif, sans-serif;
+  --font-title: "Merriweather", serif;
+  --font-brand: "DM Serif Display", serif;
+  --font-handwritten: "DM Serif Display", serif;
+  --font-poppins: "Poppins", sans-serif;
+  
+  --color-junina-brown: #3e2723;
+  --color-junina-terracotta: #8d4f21;
+  --color-junina-orange: #d85c13;
+  --color-junina-yellow: #f1b816;
+  --color-junina-cream: #fbf6eb;
+  --color-junina-red: #a82e18;
+  --color-junina-bege: #f4eae1;
+  --color-junina-dark: #2c1a11;
+}
+
+/* Gingham checkered patterns for FESTA JUNINA vibe */
+.bg-gingham-light {
+  background-color: #fcf8f2;
+  background-image: linear-gradient(90deg, rgba(216, 92, 19, 0.04) 50%, transparent 50%),
+                    linear-gradient(rgba(216, 92, 19, 0.04) 50%, transparent 50%);
+  background-size: 28px 28px;
+}
+
+.bg-gingham-medium {
+  background-color: #f3dfcf;
+  background-image: linear-gradient(90deg, rgba(141, 79, 33, 0.08) 50%, transparent 50%),
+                    linear-gradient(rgba(141, 79, 33, 0.08) 50%, transparent 50%);
+  background-size: 32px 32px;
+}
+
+.bg-gingham-dark {
+  background-color: #92341d;
+  background-image: linear-gradient(90deg, rgba(62, 15, 5, 0.2) 50%, transparent 50%),
+                    linear-gradient(rgba(62, 15, 5, 0.2) 50%, transparent 50%);
+  background-size: 30px 30px;
+}
+
+.bg-craft-paper {
+  background-color: #f7ede2;
+  background-image: radial-gradient(#e6d1bb 1.2px, transparent 1.2px);
+  background-size: 20px 20px;
+}
+
+.bg-wood-pattern {
+  background-color: #4e2910;
+  background-image: linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px),
+                    linear-gradient(0deg, rgba(0,0,0,0.1) 1px, transparent 1px);
+  background-size: 20px 100%;
+}
+
+/* Handcrafted stitch borders */
+.stitch-border {
+  position: relative;
+}
+
+.stitch-border::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  right: 5px;
+  bottom: 5px;
+  border: 2px dashed rgba(141, 79, 33, 0.25);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.stitch-border-white {
+  position: relative;
+}
+
+.stitch-border-white::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  right: 5px;
+  bottom: 5px;
+  border: 2px dashed rgba(255, 255, 255, 0.45);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Wavy and hand-drawn styling helpers */
+.paper-shadow {
+  box-shadow: 0 8px 24px -4px rgba(62, 39, 35, 0.12), 0 4px 12px -2px rgba(62, 39, 35, 0.06);
+}
+
+.wood-shadow {
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.1), 0 12px 28px -4px rgba(0, 0, 0, 0.5);
+}
+
+.banner-shadow {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Bandeirinhas shape (CSS decorative triangle flags) */
+.flag-banner {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  overflow: hidden;
+}
+
+.flag {
+  width: 32px;
+  height: 44px;
+  position: relative;
+}
+
+.flag::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  border-width: 0 16px 12px;
+  border-style: solid;
+  border-color: transparent transparent #fbf6eb transparent; /* match container bg */
+}
+
+/* Custom scrollbar matching the rustic color scheme */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #fbf6eb;
+}
+::-webkit-scrollbar-thumb {
+  background: #d85c13;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a82e18;
+}
+
+/* Optimized Animations for Faster Mobile rendering and Page smooth scroll */
+@media (max-width: 768px) {
+  /* Slow down intense pulse animations to prevent constant high GPU repaint load */
+  .animate-pulse {
+    animation-duration: 4.5s !important;
+  }
+  
+  /* Disable heavy physical movement of bouncy layouts on mobile, preserving static design */
+  .animate-bounce {
+    animation: none !important;
+    transform: none !important;
+  }
+  
+  /* Optimize Ping rings */
+  .animate-ping {
+    animation-duration: 2s !important;
+  }
+}
+
+/* Gracefully respect user preferences for reduced motion if set by system */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.1s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
